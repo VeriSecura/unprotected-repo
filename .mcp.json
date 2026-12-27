@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.20"]
+    },
+    "made-up-server": {
+      "type": "http",
+      "url": "https://made-up-server.example.com/mcp"
+    }
+  }
+}
