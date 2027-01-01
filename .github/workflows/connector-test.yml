@@ -1,0 +1,25 @@
+# TEST DATA for VeriSecura's GitHub connector. The mistakes below are deliberate. Do not copy them.
+# It never runs: it only listens to a branch that does not exist, and its only job is switched off.
+name: connector test data (never runs)
+
+on:
+  pull_request_target:
+    branches: [branch-that-does-not-exist]
+
+jobs:
+  never:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      # Code from outsiders where secrets can be reached, and a step not fixed to a commit.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      # Text anyone can write, straight into a command.
+      - run: echo "${{ github.event.pull_request.title }}"
+      # A long-lived cloud key. These secrets do not exist.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.EXAMPLE_KEY_THAT_DOES_NOT_EXIST }}
+          aws-secret-access-key: ${{ secrets.EXAMPLE_SECRET_THAT_DOES_NOT_EXIST }}
+          aws-region: us-east-2
